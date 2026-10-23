@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:zekr/core/themes/app_text.dart';
 import 'package:zekr/view_model/favorite_cubit/favorite_cubit.dart';
 
 class FavoritesScreen extends StatelessWidget {
@@ -44,70 +45,84 @@ class FavoritesScreen extends StatelessWidget {
                   /// this key is used to get the favorite from the list of favorites
                   /// and convert it to a map, so that we can access the favorite data
                   final favoriteData = jsonDecode(favorites);
+
                   return Card(
                     margin: const EdgeInsets.all(8),
                     elevation: 5,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: Container(
-                      height: 100.h,
-                      padding: const EdgeInsets.all(10),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Expanded(
-                            child: Column(
-                              children: [
-                                Directionality(
-                                  textDirection: TextDirection.rtl,
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 5.0,
-                                      vertical: 5.0,
-                                    ),
-                                    child: Text(
-                                      '${favoriteData['zikr']}',
-                                      style: TextStyle(
-                                        fontSize: 14.sp,
-                                        fontFamily: 'Amiri',
-                                        fontWeight: FontWeight.bold,
+                    child: Dismissible(
+                      key: Key(favorites),
+                      onDismissed: (direction) {
+                        favoriteCubit.removeFavorite(favorites);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            padding: EdgeInsets.all(8),
+                            backgroundColor: Colors.white,
+                            duration: Duration(seconds: 2),
+                            content: Text(
+                              'تم إزالة الذكر من المفضلة',
+                              style: AppText.cairo18Bold.copyWith(
+                                fontSize: 14.sp,
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                      background: Container(
+                        color: Colors.redAccent,
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: Icon(Icons.delete, color: Colors.white),
+                        ),
+                      ),
+                      child: Container(
+                        height: 100.h,
+                        padding: const EdgeInsets.all(10),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Expanded(
+                              child: Column(
+                                children: [
+                                  Directionality(
+                                    textDirection: TextDirection.rtl,
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 5.0,
+                                        vertical: 5.0,
                                       ),
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
+                                      child: Text(
+                                        '${favoriteData['zikr']}',
+                                        style: TextStyle(
+                                          fontSize: 14.sp,
+                                          fontFamily: 'Amiri',
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
                                     ),
                                   ),
-                                ),
-                                SizedBox(height: 5.h),
-                                Text(
-                                  '${favoriteData['translation']}',
-                                  style: TextStyle(
-                                    color: Colors.grey,
-                                    fontSize: 13.sp,
-                                    fontWeight: FontWeight.bold,
+                                  SizedBox(height: 5.h),
+                                  Text(
+                                    '${favoriteData['translation']}',
+                                    style: TextStyle(
+                                      color: Colors.grey,
+                                      fontSize: 13.sp,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                   ),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
-                          ),
-                          SizedBox(width: 50.w),
-                          IconButton(
-                            onPressed: () {
-                              favoriteCubit.removeFavorite(
-                                favorites.toString(),
-                              );
-                            },
-                            icon: const Icon(
-                              Icons.favorite,
-
-                              color: Colors.redAccent,
-                            ),
-                          ),
-                          SizedBox(width: 10.w),
-                        ],
+                            SizedBox(width: 50.w),
+                          ],
+                        ),
                       ),
                     ),
                   );
