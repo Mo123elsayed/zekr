@@ -120,7 +120,7 @@ class FavoritesScreen extends StatelessWidget {
                                 ],
                               ),
                             ),
-                            SizedBox(width: 50.w),
+                            // SizedBox(width: 50.w),
                           ],
                         ),
                       ),
