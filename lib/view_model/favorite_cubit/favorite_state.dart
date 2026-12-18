@@ -15,6 +15,7 @@ final class FavoriteSuccess extends FavoriteState {
   final List<dynamic> favorites;
 
   const FavoriteSuccess(this.favorites);
+
 }
 
 final class FavoriteFailure extends FavoriteState {

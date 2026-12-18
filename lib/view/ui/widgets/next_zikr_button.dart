@@ -49,13 +49,13 @@ class _NextZikrButtonState extends State<NextZikrButton> {
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 14.sp,
-                fontWeight: FontWeight.w500, // بندي للخط سمك بسيط
+                fontWeight: FontWeight.w500, 
               ),
             ),
-            SizedBox(width: 8.w), // مسافة صغيرة بين الكلمة والسهم
+            SizedBox(width: 8.w), 
             Icon(
               Icons
-                  .arrow_forward_ios_rounded, // أيقونة السهم العادية زي التصميم
+                  .arrow_forward_ios_rounded, 
               color: Colors.white,
               size: 20.sp,
             ),

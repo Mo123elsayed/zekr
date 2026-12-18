@@ -4,6 +4,7 @@ import 'dart:math' hide log;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:zekr/core/constants/app_messages.dart';
 import 'package:zekr/core/themes/app_colors.dart';
 import 'package:zekr/core/themes/app_text.dart';
@@ -90,72 +91,94 @@ class _DetailsScreenState extends State<DetailsScreen> {
             }
             if (state is AzkarSuccess) {
               final azkarLength = state.azkar.azkar.length;
-              return PageView.builder(
-                controller: _pageController,
-                onPageChanged: (zikrIndex) {
-                  setState(() {
-                    currentIndex = zikrIndex;
-                  });
-                },
-                itemCount: azkarLength,
-                itemBuilder: (context, index) => ZikrCard(
-                  zikrText: state.azkar.azkar[index].text,
-                  zikrTransliteration: state.azkar.azkar[index].transliteration,
-                  zikrTranslation: state.azkar.azkar[index].translation,
-                  azkarRepeat: state.azkar.azkar[index].repeat,
-                  zikrId: state.azkar.azkar[index].id,
-                  categoryId: state.azkar.azkar[index].categoryId,
-                  onFinished: () {
-                    if (currentIndex == azkarLength - 1) {
-                      _showCompletionDialog(context);
-                    } else {
-                      _pageController.nextPage(
-                        duration: const Duration(milliseconds: 300),
-                        curve: Curves.easeInOut,
-                      );
-                    }
+              return Padding(
+                padding: EdgeInsets.only(top: 5.h, bottom: 30.h),
+                child: PageView.builder(
+                  controller: _pageController,
+                  onPageChanged: (zikrIndex) {
+                    setState(() {
+                      currentIndex = zikrIndex;
+                    });
                   },
+                  itemCount: azkarLength,
+                  itemBuilder: (context, index) => ZikrCard(
+                    zikrText: state.azkar.azkar[index].text,
+                    zikrTransliteration:
+                        state.azkar.azkar[index].transliteration,
+                    zikrTranslation: state.azkar.azkar[index].translation,
+                    azkarRepeat: state.azkar.azkar[index].repeat,
+                    zikrId: state.azkar.azkar[index].id,
+                    categoryId: state.azkar.azkar[index].categoryId,
+                    onFinished: () {
+                      if (currentIndex == azkarLength - 1) {
+                        _showCompletionDialog(context);
+                      } else {
+                        _pageController.nextPage(
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.easeInOut,
+                        );
+                      }
+                    },
+                  ),
                 ),
               );
             }
             return const Text('No data available');
           },
         ),
-        bottomNavigationBar: BlocBuilder<AzkarCubit, AzkarState>(
-          builder: (context, state) {
-            if (state is AzkarSuccess) {
-              final totalAzkar = state.azkar.azkar.length;
-              return Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    margin: EdgeInsets.symmetric(vertical: 20.h),
-
-                    child: Row(
+        bottomNavigationBar: SafeArea(
+          top: false,
+          child: BlocBuilder<AzkarCubit, AzkarState>(
+            builder: (context, state) {
+              if (state is AzkarSuccess) {
+                final totalAzkar = state.azkar.azkar.length;
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        PerviousZikrButton(
-                          currentIndex: currentIndex,
-                          pageController: _pageController,
-                        ),
-                        SizedBox(width: 10.w),
-                        Text(
-                          '${currentIndex + 1}/${totalAzkar}',
-                          style: TextStyle(color: AppColors.secondaryGreen),
-                        ),
-                        SizedBox(width: 10.w),
-                        NextZikrButton(
-                          currentIndex: currentIndex,
-                          totalAzkar: totalAzkar,
-                          pageController: _pageController,
+                        Container(
+                          child: Row(
+                            children: [
+                              PerviousZikrButton(
+                                currentIndex: currentIndex,
+                                pageController: _pageController,
+                              ),
+                              SizedBox(width: 10.w),
+                              Text(
+                                '${currentIndex + 1}/${totalAzkar}',
+                                style: TextStyle(
+                                  color: AppColors.secondaryGreen,
+                                ),
+                              ),
+                              SizedBox(width: 10.w),
+                              NextZikrButton(
+                                currentIndex: currentIndex,
+                                totalAzkar: totalAzkar,
+                                pageController: _pageController,
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),
-                  ),
-                ],
-              );
-            }
-            return const SizedBox.shrink();
-          },
+                    SvgPicture.asset(
+                      'assets/svgs/islamic_border.svg',
+                      colorFilter: ColorFilter.mode(
+                        const Color.fromARGB(255, 193, 192, 192),
+                        BlendMode.srcIn,
+                      ),
+                      // 
+                      height: 30.h,
+                      width: double.infinity,
+                    ),
+                  ],
+                );
+              }
+              return const SizedBox.shrink();
+            },
+          ),
         ),
       ),
     );

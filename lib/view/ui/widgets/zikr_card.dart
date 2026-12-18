@@ -36,21 +36,20 @@ class _ZikrCardState extends State<ZikrCard> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      // padding: EdgeInsets.symmetric(horizontal: 10.w),
       margin: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
       decoration: BoxDecoration(
         boxShadow: [
           BoxShadow(
-            color: AppColors.cardShadow,
+            color: Colors.black26,
             blurRadius: 10,
             offset: const Offset(0, 5),
           ),
         ],
         color: AppColors.card,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(20.r),
       ),
       child: Column(
-        mainAxisSize: MainAxisSize.min,
+        // mainAxisSize: MainAxisSize.min,
         children: [
           SizedBox(height: 6.h),
           SizedBox(
@@ -190,7 +189,7 @@ class _ZikrCardState extends State<ZikrCard> {
 
               decoration: BoxDecoration(
                 color: AppColors.recommendedBackground,
-                borderRadius: BorderRadius.circular(5),
+                borderRadius: BorderRadius.circular(5.r),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -242,7 +241,7 @@ class _ZikrCardState extends State<ZikrCard> {
                 ),
                 SizedBox(width: 10.w),
                 Text(
-                  'Translation',
+                  'الترجمة',
                   style: TextStyle(
                     fontFamily: 'Cairo',
                     fontSize: 12.sp,
@@ -253,24 +252,32 @@ class _ZikrCardState extends State<ZikrCard> {
               ],
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.only(top: 8.0, left: 8.0, right: 8.0),
-            child: SizedBox(
-              height: 100.h,
-              child: SingleChildScrollView(
-                physics: const BouncingScrollPhysics(),
-
-                child: Text(
-                  widget.zikrTranslation,
-                  style: TextStyle(
-                    fontFamily: 'Pliant',
-                    fontSize: 12.sp,
-                    color: Color.fromARGB(255, 95, 95, 95),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(
+                  top: 8.0,
+                  left: 8.0,
+                  right: 8.0,
+                  
+                ),
+              child: SizedBox(
+                width: 310.w,
+                child: SingleChildScrollView(
+                  physics: const BouncingScrollPhysics(),
+            
+                  child: Text(
+                    widget.zikrTranslation,
+                    style: TextStyle(
+                      fontFamily: 'Pliant',
+                      fontSize: 12.sp,
+                      color: Color.fromARGB(255, 95, 95, 95),
+                    ),
                   ),
                 ),
               ),
             ),
           ),
+          SizedBox(height: 10.h),
         ],
       ),
     );

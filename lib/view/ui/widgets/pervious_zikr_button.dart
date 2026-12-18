@@ -33,7 +33,10 @@ class _PerviousZikrButtonState extends State<PerviousZikrButton> {
         padding: const EdgeInsets.symmetric(horizontal: 5.0, vertical: 12.0),
         child: Row(
           children: [
-            const Icon(Icons.arrow_back_ios_new),
+            Icon(Icons.arrow_back_ios_new, 
+              color: AppColors.secondaryGreen,
+              size: 20.sp,
+              ),
             Text(
               ' Previous',
               style: TextStyle(
