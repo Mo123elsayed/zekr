@@ -191,7 +191,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
               Text(
                 "${randomMessage['title']}",
                 textAlign: TextAlign.center,
-                style: AppText.cairo18Bold.copyWith(
+                style: AppText.cairo15Bold.copyWith(
                   color: AppColors.secondaryGreen,
                 ),
               ),
@@ -226,7 +226,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                     ),
                     child: Text(
                       "اللهم آمين",
-                      style: AppText.cairo18Bold.copyWith(
+                      style: AppText.cairo15Bold.copyWith(
                         color: AppColors.secondaryGreen,
                       ),
                     ),

@@ -70,7 +70,7 @@ flutter:
     # - assets/images/
     - assets/json/
     - assets/json/azkar-ar/
-    - assets/svgs/
+    - assets/svgs/svg-plain/
     - assets/fonts/
     - assets/imgs/pngs/
   #   - images/a_dot_ham.jpeg

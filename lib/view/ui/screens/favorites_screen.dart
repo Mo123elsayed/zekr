@@ -63,7 +63,7 @@ class FavoritesScreen extends StatelessWidget {
                             duration: Duration(seconds: 2),
                             content: Text(
                               'تم إزالة الذكر من المفضلة',
-                              style: AppText.cairo18Bold.copyWith(
+                              style: AppText.cairo15Bold.copyWith(
                                 fontSize: 14.sp,
                               ),
                             ),

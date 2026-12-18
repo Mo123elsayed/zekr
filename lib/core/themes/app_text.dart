@@ -14,7 +14,7 @@ class AppText {
     fontWeight: FontWeight.bold,
     color: Color.fromARGB(255, 15, 127, 82),
   );
-  static TextStyle cairo18Bold = TextStyle(
+  static TextStyle cairo15Bold = TextStyle(
     fontFamily: 'Cairo',
     fontSize: 15.sp,
     fontWeight: FontWeight.bold,

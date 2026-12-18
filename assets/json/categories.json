@@ -2,74 +2,85 @@
   {
     "id": "morning",
     "title": "أذكار الصباح",
+    "icon": "assets/svgs/svg-plain/morning.svg",
     "filePath": "assets/json/azkar-ar/morning.json"
   },
   {
     "id": "evening",
     "title": "أذكار المساء",
+    "icon": "assets/svgs/svg-plain/evening.svg",
     "filePath": "assets/json/azkar-ar/evening.json"
   },
   {
     "id": "sleep",
     "title": "أذكار النوم",
+    "icon": "assets/svgs/svg-plain/sleep.svg",
     "filePath": "assets/json/azkar-ar/sleep.json"
   },
   {
     "id": "postprayer",
     "title": "أذكار بعد الصلاة",
-    "icon": "assets/imgs/svg/post_prayer.svg",
+    "icon": "assets/svgs/svg-plain/postprayer.svg",
     "filePath": "assets/json/azkar-ar/postprayer.json"
   },
   {
     "id": "ruqyah",
     "title": "الرقية الشرعية",
-    "icon": "assets/imgs/svg/ruqyah.svg",
+    "icon": "assets/svgs/svg-plain/ruqyah.svg",
     "filePath": "assets/json/azkar-ar/ruqyah.json"
   },
   {
     "id": "anxiety",
     "title": "أذكار الهم والحزن",
-    "icon": "assets/imgs/svg/anxiety.svg",
+    "icon": "assets/svgs/svg-plain/anxiety.svg",
     "filePath": "assets/json/azkar-ar/anxiety.json"
   },
   {
     "id": "rizq",
     "title": "أذكار الرزق",
+    "icon": "assets/svgs/svg-plain/rizq.svg",
     "filePath": "assets/json/azkar-ar/rizq.json"
   },
   {
     "id": "deceased",
     "title": "أدعية للميت",
+    "icon": "assets/svgs/svg-plain/deceased.svg",
     "filePath": "assets/json/azkar-ar/deceased.json"
   },
   {
     "id": "wakeup",
     "title": "أذكار الاستيقاظ",
+    "icon": "assets/svgs/svg-plain/wakeup.svg",
     "filePath": "assets/json/azkar-ar/wakeup.json"
   },
   {
     "id": "daily_general",
     "title": "أذكار عامة يومية",
+    "icon": "assets/svgs/svg-plain/daily_general.svg",
     "filePath": "assets/json/azkar-ar/daily_general.json"
   },
   {
     "id": "rain",
     "title": "عند المطر",
+    "icon": "assets/svgs/svg-plain/rain.svg",
     "filePath": "assets/json/azkar-ar/rain.json"
   },
   {
     "id": "adhan",
     "title": "عند سماع الأذان",
+    "icon": "assets/svgs/svg-plain/adhan.svg",
     "filePath": "assets/json/azkar-ar/adhan.json"
   },
   {
     "id": "moon",
     "title": "عند رؤية الهلال",
+    "icon": "assets/svgs/svg-plain/moon.svg",
     "filePath": "assets/json/azkar-ar/moon.json"
   },
   {
     "id": "clothes",
     "title": "عند لبس الملابس",
+    "icon": "assets/svgs/svg-plain/clothes.svg",
     "filePath": "assets/json/azkar-ar/clothes.json"
   }
 ]
