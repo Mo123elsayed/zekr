@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:zekr/core/helpers/extensions.dart';
 import 'package:zekr/core/routing/routes.dart';
+import 'package:zekr/core/themes/app_colors.dart';
+import 'package:zekr/core/themes/app_text.dart';
+import 'package:zekr/view/ui/widgets/stream_clock_widget.dart';
+import 'package:zekr/view_model/categories_cubit/categories_cubit.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -14,37 +20,51 @@ class HomeScreen extends StatelessWidget {
         child: Stack(
           children: [
             Positioned(
-              right: -30,
-              top: 40,
-              child: Image.asset(
-                'assets/imgs/pngs/mosque_skyline.png',
-                width: 200,
-                height: 120,
+              right: 5,
+              top: 65,
+
+              child: SvgPicture.asset(
+                colorFilter: ColorFilter.mode(
+                  Colors.grey.shade200,
+                  BlendMode.srcIn,
+                ),
+                'assets/svgs/mosque.svg',
+                // width: 100,
+                height: 100,
               ),
             ),
+
             Column(
               children: [
                 ListTile(
                   title: Text(
-                    'Assalamu Alaykum',
+                    'السلام عليكم و رحمة الله و بركاته',
                     style: TextStyle(
-                      fontSize: 20,
+                      fontSize: 18.sp,
                       fontWeight: FontWeight.bold,
                       color: const Color.fromARGB(255, 8, 68, 50),
-                      fontFamily: "Pliant",
+                      fontFamily: "Cairo",
                     ),
                     textAlign: TextAlign.start,
                   ),
                   subtitle: Text(
-                    'Welcome to Zekr App',
+                    'بارك الله في يومك',
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: 13.sp,
                       color: Colors.grey,
-                      fontFamily: "Pliant",
+                      fontFamily: "Cairo",
                     ),
                   ),
                 ),
-                SizedBox(height: 90),
+                Row(
+                  children: [
+                    SizedBox(height: 90.h),
+                    Icon(Icons.watch_later_outlined, color: Colors.yellow),
+                    SizedBox(width: 10.w),
+                    const StreamClockWidget(),
+                  ],
+                ),
+
                 Container(
                   padding: EdgeInsets.only(
                     left: 20,
@@ -53,7 +73,7 @@ class HomeScreen extends StatelessWidget {
                     bottom: 10,
                   ),
                   width: double.infinity,
-                  height: 170,
+                  height: 170.h,
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
                       colors: [Color(0xFF0A5A42), Color(0xFF084432)],
@@ -66,25 +86,27 @@ class HomeScreen extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          Icon(
-                            Icons.star_border_rounded,
-                            color: Colors.white,
-                            size: 25,
+                          SvgPicture.asset(
+                            'assets/svgs/rub-el-hizb.svg',
+                            height: 17.h,
+                            colorFilter: ColorFilter.mode(
+                              Colors.yellowAccent,
+                              BlendMode.srcIn,
+                            ),
                           ),
-                          SizedBox(width: 10),
+                          SizedBox(width: 10.w),
                           Text(
-                            'Dhikr of the Day',
-                            style: TextStyle(
-                              color: Colors.yellow[200],
-                              fontSize: 15,
-                              fontFamily: "Cairo",
+                            'ذكر اليوم',
+                            style: AppText.cairo15Bold.copyWith(
+                              color: Colors.yellowAccent,
+                              fontWeight: FontWeight.normal,
                             ),
                           ),
                         ],
                       ),
                       Text(
                         'سبحان الله',
-                        style: TextStyle(color: Colors.white, fontSize: 24),
+                        style: TextStyle(color: Colors.white, fontSize: 24.sp, fontFamily: "Cairo"),
                       ),
                     ],
                   ),
@@ -94,8 +116,13 @@ class HomeScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Categories',
-                      style: TextStyle(fontSize: 14, fontFamily: "Pliant"),
+                      'الأذكار',
+                      style: TextStyle(
+                        fontSize: 16.sp,
+                        fontFamily: "Cairo",
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.secondaryGreen,
+                      ),
                     ),
                     TextButton(
                       onPressed: () {
@@ -104,16 +131,14 @@ class HomeScreen extends StatelessWidget {
                       child: Row(
                         children: [
                           Text(
-                            'See All',
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: Colors.green[700],
-                              fontFamily: "Pliant",
+                            'عرض الكل',
+                            style: AppText.cairo15Bold.copyWith(
+                              color: Colors.amber,
                             ),
                           ),
                           Icon(
                             Icons.arrow_forward_ios_rounded,
-                            color: Colors.green[700],
+                            color: Colors.amber,
                             size: 15,
                           ),
                         ],
@@ -121,46 +146,103 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                SizedBox(height: 10),
+                // SizedBox(height: 10),
                 Expanded(
-                  child: GridView.count(
-                    mainAxisSpacing: 10.w,
-                    mainAxisExtent: 90.h,
-                    crossAxisSpacing: 10.w,
-                    childAspectRatio: 7 / 8,
-                    crossAxisCount: 2,
-                    children: [
-                      Row(
-                        children: [
-                          Container(
-                            width: 40,
-                            height: 40,
-                            decoration: BoxDecoration(
-                              color: Colors.green[100],
-                              shape: BoxShape.circle,
+                  child: BlocProvider(
+                    create: (context) => CategoriesCubit()..getCategories(),
+                    child: BlocBuilder<CategoriesCubit, CategoriesState>(
+                      builder: (context, state) {
+                        if (state is CategoriesSuccess) {
+                          /// Get the first 4 categories from the list of categories
+                          final frist4Categories = state.categories
+                              .take(4)
+                              .toList();
+                          return GridView.builder(
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 2,
+                                  crossAxisSpacing: 10,
+                                  mainAxisSpacing: 10,
+                                  childAspectRatio:10 / 7,
+                                ),
+                            itemCount: frist4Categories.length,
+                            itemBuilder: (context, index) {
+                              return GestureDetector(
+                                onTap: () {
+                                  context.pushNamed(
+                                    Routes.details,
+                                    arguments: {
+                                      "id": frist4Categories[index].id,
+                                      "title": frist4Categories[index].title,
+                                    },
+                                  );
+                                },
+                                child: Container(
+                                  padding: EdgeInsets.all(5),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(10),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Color.fromARGB(255, 196, 196, 197),
+                                        spreadRadius: 2,
+                                        blurRadius: 5,
+                                        offset: Offset(
+                                          0,
+                                          5,
+                                        ), // changes position of shadow
+                                      ),
+                                    ],
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      CircleAvatar(
+                                        radius: 30,
+                                        backgroundColor:Color.fromARGB(255, 221, 237, 227) ,
+                                        child: SvgPicture.asset(
+                                          frist4Categories[index].icon,
+                                          height: 40,
+                                        ),
+                                      ),
+                                      SizedBox(width: 15),
+                                      SizedBox(
+                                        width: 70,
+                                        child: Text(
+                                          frist4Categories[index].title,
+                                          style: TextStyle(
+                                            fontSize: 16,
+                                            fontFamily: "Cairo",
+                                            fontWeight: FontWeight.bold,
+                                            color: AppColors.secondaryGreen,
+                                          ),
+                                        ),
+                                      ),
+                                      Icon(
+                                        Icons.arrow_forward_ios_rounded,
+                                        color: AppColors.secondaryGreen,
+                                        size: 15,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
+                          );
+                        }
+                        return const Center(
+                          child: Text(
+                            'Categories List Here',
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontFamily: "Cairo",
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.secondaryGreen,
                             ),
-                            child: Icon(Icons.book, color: Colors.green[700]),
                           ),
-                          SizedBox(width: 10),
-                          Text('Quran'),
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          Container(
-                            width: 40,
-                            height: 40,
-                            decoration: BoxDecoration(
-                              color: Colors.green[100],
-                              shape: BoxShape.circle,
-                            ),
-                            child: Icon(Icons.book, color: Colors.green[700]),
-                          ),
-                          SizedBox(width: 10),
-                          Text('Quran'),
-                        ],
-                      ),
-                    ],
+                        );
+                      },
+                    ),
                   ),
                 ),
               ],

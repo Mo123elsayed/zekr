@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:zekr/core/themes/app_colors.dart';
 import 'package:zekr/view/ui/screens/favorites_screen.dart';
 import 'package:zekr/view/ui/screens/home_screen.dart';
 import 'package:zekr/view/ui/screens/search_screen.dart';
@@ -37,22 +39,22 @@ class _BottomNavBarState extends State<BottomNavBar> {
     // Add your screens here
     {
       'screen': const HomeScreen(),
-      'label': 'Home',
-      'icon': Icons.home_max_rounded,
+      'label': 'الرئيسية',
+      'icon': Icons.home_rounded,
     },
     {
       'screen': const FavoritesScreen(), // Replace with your actual screen
-      'label': 'Favorites',
-      'icon': Icons.favorite_rounded,
+      'label': 'المفضلة',
+      'icon': Icons.favorite_border_rounded,
     },
     {
       'screen': const SearchScreen(), // Replace with your actual screen
-      'label': 'Search',
+      'label': 'البحث',
       'icon': Icons.search_rounded,
     },
     {
       'screen': const SettingsScreen(), // Replace with your actual screen
-      'label': 'Settings',
+      'label': 'الإعدادات',
       'icon': Icons.settings,
     },
   ];
@@ -63,42 +65,49 @@ class _BottomNavBarState extends State<BottomNavBar> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: _screens[_selectedIndex]['screen'],
-      bottomNavigationBar: Container(
-        margin: const EdgeInsets.only(bottom: 15, left: 10, right: 10),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black26,
-              blurRadius: 20,
-              offset: const Offset(0, 2),
+      body:IndexedStack(
+        index: _selectedIndex,
+        children: _screens.map((screen) => screen['screen'] as Widget).toList(),
+      ),
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: Container(
+          margin: const EdgeInsets.symmetric(horizontal: 10),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(15.r),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black26,
+                blurRadius: 20.r,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(15.r),
+            child: BottomNavigationBar(
+              selectedItemColor: AppColors.secondaryGreen,
+              unselectedItemColor: AppColors.primaryGreen,
+              selectedLabelStyle: TextStyle(
+                fontSize: 12.sp,
+                fontWeight: FontWeight.bold,
+                color: Colors.black,
+                fontFamily: "Cairo",
+              ),
+              unselectedLabelStyle: TextStyle(fontSize: 12.sp, color: AppColors.primaryGreen, fontFamily: "Cairo"),
+              elevation: 0,
+              type: BottomNavigationBarType.fixed,
+              currentIndex: _selectedIndex,
+              onTap: _onItemTapped,
+              items: _screens
+                  .map(
+                    (screen) => BottomNavigationBarItem(
+                      icon: Icon(screen['icon'] as IconData, size: 25.sp),
+                      label: screen['label'],
+                    ),
+                  )
+                  .toList(),
             ),
-          ],
-        ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(20),
-          child: BottomNavigationBar(
-            selectedItemColor: Colors.black,
-            unselectedItemColor: Colors.grey,
-            selectedLabelStyle: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
-            ),
-            unselectedLabelStyle: TextStyle(fontSize: 12, color: Colors.grey),
-            elevation: 0,
-            type: BottomNavigationBarType.shifting,
-            currentIndex: _selectedIndex,
-            onTap: _onItemTapped,
-            items: _screens
-                .map(
-                  (screen) => BottomNavigationBarItem(
-                    icon: Icon(screen['icon'], size: 25),
-                    label: screen['label'],
-                  ),
-                )
-                .toList(),
           ),
         ),
       ),

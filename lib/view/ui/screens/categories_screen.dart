@@ -17,18 +17,14 @@ class CategoriesScreen extends StatelessWidget {
       create: (context) => CategoriesCubit()..getCategories(),
       child: Scaffold(
         appBar: AppBar(
-          backgroundColor: Colors.green[100],
+            backgroundColor:Colors.white,
           leading: IconButton(
             onPressed: context.pop,
             icon: const Icon(Icons.arrow_back_ios_new, color: Colors.black),
           ),
-          title: const Text(
-            'Categories',
-            style: TextStyle(
-              color: Colors.black,
-              fontFamily: "DMSerifText",
-              fontWeight: FontWeight.bold,
-            ),
+          title: Text(
+            'الأذكار',
+            style: AppText.cairo25BoldGreen,
           ),
           centerTitle: true,
         ),
@@ -92,7 +88,10 @@ class CategoriesScreen extends StatelessWidget {
                           radius: 30,
                           backgroundColor: Color.fromARGB(255, 221, 237, 227) ,
                           child: SvgPicture.asset(
-                            color:Color(0xFF0A4736),
+                            colorFilter: ColorFilter.mode(
+                              Color(0xFF0A4736),
+                              BlendMode.srcIn,
+                            ),
                             state.categories[index].icon,
                             width: 40,
                             height: 40,

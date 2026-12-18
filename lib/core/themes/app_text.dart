@@ -9,10 +9,9 @@ class AppText {
     fontFamily: 'DMSerifText',
   );
   static TextStyle cairo25BoldGreen = TextStyle(
-    fontSize: 8.sp,
+    fontSize: 25.sp,
     fontFamily: 'Cairo',
     fontWeight: FontWeight.bold,
-    color: Color.fromARGB(255, 15, 127, 82),
   );
   static TextStyle cairo15Bold = TextStyle(
     fontFamily: 'Cairo',

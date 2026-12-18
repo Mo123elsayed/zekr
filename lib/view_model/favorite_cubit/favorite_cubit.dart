@@ -1,6 +1,3 @@
-import 'dart:convert';
-import 'dart:developer';
-
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:zekr/data/repositories/favorites_repo/favorites_abstract_repo.dart';
@@ -48,9 +45,6 @@ class FavoriteCubit extends Cubit<FavoriteState> {
     /// remove the favorite from the local datasource
     /// if the favorite is already added, it will not be added again
     final res = await _favoritesRepo.removeFavorite(favoriteData);
-
-    final favorites = await _favoritesRepo.getFavorites();
-
     /// if the favorite is already added, it will return a left value
     /// else it will return a right value
     ///

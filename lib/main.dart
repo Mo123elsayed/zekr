@@ -4,4 +4,3 @@ import 'package:zekr/zekr_app.dart';
 void main() {
   runApp(const ZekrApp());
 }
-

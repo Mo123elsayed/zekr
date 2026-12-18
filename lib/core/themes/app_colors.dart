@@ -3,8 +3,8 @@ class AppColors {
   static const background = Color(0xFFFEFEFE);
   static const card = Color(0xFFFFFFFF);
 
-  static const primaryGreen = Color(0xFF0F7F52);
-  static const secondaryGreen =  Color.fromARGB(255, 8, 112, 74);
+  static const primaryGreen = Color.fromARGB(255, 65, 164, 125);
+  static const secondaryGreen =  Color.fromARGB(255, 1, 55, 35);
   static const buttonGreen = Color(0xFF159B6B);
 
   static const lightGreen = Color(0xFFF1F9F6);
