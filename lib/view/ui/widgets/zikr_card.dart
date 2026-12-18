@@ -156,7 +156,7 @@ class _ZikrCardState extends State<ZikrCard> {
             ),
           ),
           SizedBox(child: Divider(color: Colors.grey[200], thickness: 1)),
-          SizedBox(height: 10.h),
+          
           GestureDetector(
             onTap: () {
               setState(() {

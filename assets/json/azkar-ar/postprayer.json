@@ -2,7 +2,8 @@
   "categories": [
     {
       "id": "postprayer",
-      "title": "أذكار بعد الصلاة"
+      "title": "أذكار بعد الصلاة",
+      "icon": "assets/svgs/svg-plain/postprayer.svg"
     }
   ],
   "azkar": [

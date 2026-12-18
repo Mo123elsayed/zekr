@@ -1,7 +1,8 @@
     {
   "categories": [{
     "id": "wakeup",
-    "title": "أذكار الاستيقاظ من النوم"
+    "title": "أذكار الاستيقاظ من النوم",
+    "icon": "assets/svgs/svg-plain/wakeup.svg"
   }],
   "azkar": [
     {

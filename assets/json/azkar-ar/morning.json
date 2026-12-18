@@ -2,7 +2,8 @@
   "categories": [
     {
       "id": "morning",
-      "title": "أذكار الصباح"
+      "title": "أذكار الصباح",
+      "icon": "assets/svgs/svg-plain/morning.svg"
     }
   ],
   "azkar": [

@@ -1,7 +1,8 @@
 {
   "categories": [{
     "id": "daily_general",
-    "title": "أذكار عامة يومية"
+    "title": "أذكار عامة يومية",
+    "icon": "assets/svgs/svg-plain/daily_general.svg"
   }],
   "azkar": [
     {

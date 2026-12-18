@@ -2,7 +2,8 @@
   "categories": [
     {
       "id": "clothes",
-      "title": "عند لبس الملابس"
+      "title": "عند لبس الملابس",
+      "icon": "assets/svgs/svg-plain/clothes.svg"
     }
   ],
   "azkar": [

@@ -2,7 +2,8 @@
   "categories": [
     {
       "id": "rizq",
-      "title": "أذكار الرزق والسعة"
+      "title": "أذكار الرزق والسعة",
+      "icon": "assets/svgs/svg-plain/rizq.svg"
     }
   ],
   "azkar": [

@@ -2,7 +2,8 @@
   "categories": [
     {
       "id": "evening",
-      "title": "أذكار المساء"
+      "title": "أذكار المساء",
+      "icon": "assets/svgs/svg-plain/evening.svg"
     }
   ],
   "azkar": [

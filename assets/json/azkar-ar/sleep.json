@@ -2,7 +2,8 @@
   "categories": [
     {
       "id": "sleep",
-      "title": "أذكار قبل النوم"
+      "title": "أذكار قبل النوم",
+      "icon": "assets/svgs/svg-plain/sleep.svg"
     }
   ],
   "azkar": [

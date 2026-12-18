@@ -2,7 +2,8 @@
   "categories": [
     {
       "id": "anxiety",
-      "title": "أذكار الهم والحزن"
+      "title": "أذكار الهم والحزن", 
+      "icon": "assets/svgs/svg-plain/anxiety.svg"
     }
   ],
   "azkar": [

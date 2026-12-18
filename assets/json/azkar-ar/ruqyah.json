@@ -2,7 +2,8 @@
   "categories": [
     {
       "id": "ruqyah",
-      "title": "الرقية الشرعية"
+      "title": "الرقية الشرعية",
+      "icon": "assets/svgs/svg-plain/ruqyah.svg"
     }
   ],
   "azkar": [

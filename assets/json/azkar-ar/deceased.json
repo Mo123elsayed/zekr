@@ -3,7 +3,8 @@
   "categories": [
     {
       "id": "deceased",
-      "title": "أدعية للميت"
+      "title": "أدعية للميت",
+      "icon": "assets/svgs/svg-plain/deceased.svg"
     }
   ],
   "azkar": [

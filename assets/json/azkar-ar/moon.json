@@ -2,7 +2,8 @@
   "categories":[
     {
       "id": "moon",
-      "title": "عند رؤية الهلال"
+      "title": "عند رؤية الهلال",
+      "icon": "assets/svgs/svg-plain/moon.svg"
     }
   ],
   "azkar": [

@@ -30,7 +30,7 @@ class QuranicText extends StatelessWidget {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
-                color: Colors.green,
+                color: AppColors.secondaryGreen,
                 width: 1.5,
               ), // استخدم AppColors.secondaryGreen
               color: AppColors.lightGreen,
@@ -41,7 +41,7 @@ class QuranicText extends StatelessWidget {
               style: TextStyle(
                 fontSize: 10.sp,
                 fontWeight: FontWeight.bold,
-                color: Colors.green, // استخدم AppColors.secondaryGreen
+                color: AppColors.secondaryGreen, // استخدم AppColors.secondaryGreen
                 height: 1,
               ),
             ),

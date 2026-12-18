@@ -11,9 +11,10 @@ class CategoryModel {
 
   factory CategoryModel.fromJson(Map<String, dynamic> json) {
     return CategoryModel(
-      id: json['id'],
-      title: json['title'],
-      icon: json['icon'],
+      id: json['id'] as String,
+      title: json['title'] as String,
+      icon: json['icon'] as String,
+
     );
   }
 }

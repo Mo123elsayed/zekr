@@ -1,7 +1,8 @@
 {
   "categories": [{
     "id": "rain",
-    "title": "عند المطر"
+    "title": "عند المطر",
+    "icon": "assets/svgs/svg-plain/rain.svg"
   }],
   "azkar": [
     {

@@ -2,7 +2,8 @@
   "categories": [
     {
       "id": "adhan",
-      "title": "عند سماع الأذان"
+      "title": "عند سماع الأذان",
+      "icon": "assets/svgs/svg-plain/adhan.svg"
     }
   ],
   "azkar": [
