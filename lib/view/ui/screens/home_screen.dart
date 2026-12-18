@@ -147,102 +147,101 @@ class HomeScreen extends StatelessWidget {
                   ],
                 ),
                 // SizedBox(height: 10),
-                Expanded(
-                  child: BlocProvider(
-                    create: (context) => CategoriesCubit()..getCategories(),
-                    child: BlocBuilder<CategoriesCubit, CategoriesState>(
-                      builder: (context, state) {
-                        if (state is CategoriesSuccess) {
-                          /// Get the first 4 categories from the list of categories
-                          final frist4Categories = state.categories
-                              .take(4)
-                              .toList();
-                          return GridView.builder(
-                            gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: 2,
-                                  crossAxisSpacing: 10,
-                                  mainAxisSpacing: 10,
-                                  childAspectRatio:10 / 7,
+                BlocProvider(
+                  create: (context) => CategoriesCubit()..getCategories(),
+                  child: BlocBuilder<CategoriesCubit, CategoriesState>(
+                    builder: (context, state) {
+                      if (state is CategoriesSuccess) {
+                        /// Get the first 4 categories from the list of categories
+                        final frist4Categories = state.categories
+                            .take(4)
+                            .toList();
+                        return GridView.builder(
+                          
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 2,
+                                crossAxisSpacing: 10,
+                                mainAxisSpacing: 10,
+                                childAspectRatio:10 / 7,
+                              ),
+                          itemCount: frist4Categories.length,
+                          itemBuilder: (context, index) {
+                            return GestureDetector(
+                              onTap: () {
+                                context.pushNamed(
+                                  Routes.details,
+                                  arguments: {
+                                    "id": frist4Categories[index].id,
+                                    "title": frist4Categories[index].title,
+                                  },
+                                );
+                              },
+                              child: Container(
+                                padding: EdgeInsets.all(5),
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(10),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Color.fromARGB(255, 196, 196, 197),
+                                      spreadRadius: 2,
+                                      blurRadius: 5,
+                                      offset: Offset(
+                                        0,
+                                        5,
+                                      ), // changes position of shadow
+                                    ),
+                                  ],
                                 ),
-                            itemCount: frist4Categories.length,
-                            itemBuilder: (context, index) {
-                              return GestureDetector(
-                                onTap: () {
-                                  context.pushNamed(
-                                    Routes.details,
-                                    arguments: {
-                                      "id": frist4Categories[index].id,
-                                      "title": frist4Categories[index].title,
-                                    },
-                                  );
-                                },
-                                child: Container(
-                                  padding: EdgeInsets.all(5),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    borderRadius: BorderRadius.circular(10),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: Color.fromARGB(255, 196, 196, 197),
-                                        spreadRadius: 2,
-                                        blurRadius: 5,
-                                        offset: Offset(
-                                          0,
-                                          5,
-                                        ), // changes position of shadow
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    CircleAvatar(
+                                      radius: 30,
+                                      backgroundColor:Color.fromARGB(255, 221, 237, 227) ,
+                                      child: SvgPicture.asset(
+                                        frist4Categories[index].icon,
+                                        height: 40,
                                       ),
-                                    ],
-                                  ),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      CircleAvatar(
-                                        radius: 30,
-                                        backgroundColor:Color.fromARGB(255, 221, 237, 227) ,
-                                        child: SvgPicture.asset(
-                                          frist4Categories[index].icon,
-                                          height: 40,
+                                    ),
+                                    SizedBox(width: 15),
+                                    SizedBox(
+                                      width: 70,
+                                      child: Text(
+                                        frist4Categories[index].title,
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          fontFamily: "Cairo",
+                                          fontWeight: FontWeight.bold,
+                                          color: AppColors.secondaryGreen,
                                         ),
                                       ),
-                                      SizedBox(width: 15),
-                                      SizedBox(
-                                        width: 70,
-                                        child: Text(
-                                          frist4Categories[index].title,
-                                          style: TextStyle(
-                                            fontSize: 16,
-                                            fontFamily: "Cairo",
-                                            fontWeight: FontWeight.bold,
-                                            color: AppColors.secondaryGreen,
-                                          ),
-                                        ),
-                                      ),
-                                      Icon(
-                                        Icons.arrow_forward_ios_rounded,
-                                        color: AppColors.secondaryGreen,
-                                        size: 15,
-                                      ),
-                                    ],
-                                  ),
+                                    ),
+                                    Icon(
+                                      Icons.arrow_forward_ios_rounded,
+                                      color: AppColors.secondaryGreen,
+                                      size: 15,
+                                    ),
+                                  ],
                                 ),
-                              );
-                            },
-                          );
-                        }
-                        return const Center(
-                          child: Text(
-                            'Categories List Here',
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontFamily: "Cairo",
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.secondaryGreen,
-                            ),
-                          ),
+                              ),
+                            );
+                          },
                         );
-                      },
-                    ),
+                      }
+                      return const Center(
+                        child: Text(
+                          'Categories List Here',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontFamily: "Cairo",
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.secondaryGreen,
+                          ),
+                        ),
+                      );
+                    },
                   ),
                 ),
               ],

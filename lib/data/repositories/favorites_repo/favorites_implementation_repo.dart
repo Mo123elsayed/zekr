@@ -30,15 +30,17 @@ class FavoritesImplementationRepo implements FavoritesAbstractRepo {
       /// convert the favorite data to a string so that we can store it in the shared preferences
       final favoriteKey = jsonEncode(favoriteData);
       final isFavorite = await _favoriteLocalDatasource.isFavorite(favoriteKey);
+      await _favoriteLocalDatasource.addFavorite(favoriteKey);
       if (isFavorite) {
         /// if the favorite is already added, it will return a left value
         await _favoriteLocalDatasource.removeFavorites(favoriteKey);
         return Left('Favorite already exists');
-      } 
+      } else {
         /// add the favorite to the local datasource
+        ///
         await _favoriteLocalDatasource.addFavorite(favoriteKey);
         return Right(true);
-      
+      }
     } catch (e) {
       return Left(e.toString());
     }

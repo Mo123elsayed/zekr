@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -73,30 +75,35 @@ class _ZikrCardState extends State<ZikrCard> {
                   child: IconButton(
                     onPressed: () {
                       final zekrData = {
+                        'id': widget.zikrId,
                         'zikr': widget.zikrText,
+                        'transliteration': widget.zikrTransliteration,
                         'translation': widget.zikrTranslation,
+                        'categoryId': widget.categoryId,
                       };
                       context.read<FavoriteCubit>().displayFavorite(zekrData);
                     },
                     icon: BlocBuilder<FavoriteCubit, FavoriteState>(
+                      
                       builder: (context, state) {
+                        log('Favorite State: $state');
                         final isFavorite =
                             state is FavoriteSuccess &&
                             state.favorites.contains(
                               {
-                                'zikr': widget.zikrText,
-                                'translation': widget.zikrTranslation,
-                              }.toString(),
+                                'id': widget.zikrId,
+                              },
                             );
                         return Icon(
                           isFavorite
                               ? Icons.bookmark_outlined
-                              : Icons.bookmark_border_rounded,
+                              : Icons.bookmark_border_outlined,
                           color: isFavorite
                               ? AppColors.secondaryGreen
                               : Colors.black,
                         );
                       },
+                      
                     ),
                   ),
                 ),

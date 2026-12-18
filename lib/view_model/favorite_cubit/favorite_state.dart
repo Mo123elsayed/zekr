@@ -16,6 +16,9 @@ final class FavoriteSuccess extends FavoriteState {
 
   const FavoriteSuccess(this.favorites);
 
+  @override
+  List<Object> get props => [favorites];
+
 }
 
 final class FavoriteFailure extends FavoriteState {
