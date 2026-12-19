@@ -18,4 +18,7 @@ class AppColors {
 
   static const cardShadow = Color(0xFFEDEDED);
   static const bottomDecoration = Color(0xFFDCEFE8);
+
+  /// the dark green of the splash screen
+  static const splashBackground = Color(0xFF0A5D41);
 }
