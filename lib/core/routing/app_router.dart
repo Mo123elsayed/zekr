@@ -5,6 +5,7 @@ import 'package:zekr/view/ui/screens/details_screen.dart';
 import 'package:zekr/view/ui/screens/favorites_screen.dart';
 import 'package:zekr/view/ui/screens/onboarding_screen.dart';
 import 'package:zekr/view/ui/screens/search_screen.dart';
+import 'package:zekr/view/ui/screens/settings_screen.dart';
 import 'package:zekr/view/ui/screens/splash_screen.dart';
 import 'package:zekr/view/ui/widgets/bottom_nav_bar.dart';
 
@@ -31,6 +32,11 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => const SplashScreen());
       case Routes.categories:
         return MaterialPageRoute(builder: (_) => const CategoriesScreen());
+      case Routes.settings:
+        return MaterialPageRoute(
+          builder: (_) => const SettingsScreen(),
+          settings: settings,
+        );
       default:
         return MaterialPageRoute(
           builder: (_) => Scaffold(
