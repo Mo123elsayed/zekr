@@ -7,9 +7,9 @@ import 'package:zekr/core/routing/routes.dart';
 import 'package:zekr/core/themes/app_colors.dart';
 
 /// The first screen of the app, built to match the splash screen of the
-/// "Azkar App – UI" design: a dark green background with a subtle star
-/// pattern, the basmala, the crescent and book mark, the app name and a
-/// small divider under it.
+/// "Islamic Azkar App UI" design: a deep green screen with a damask texture,
+/// the basmala, the crescent and book mark, the app name and a small rosette
+/// divider under it.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -43,71 +43,60 @@ class _SplashScreenState extends State<SplashScreen> {
       backgroundColor: AppColors.splashBackground,
       body: Stack(
         children: [
-          /// the star pattern of the design, tiled behind everything
+          /// the damask texture of the design, tiled behind everything
           Positioned.fill(
             child: Image.asset(
               'assets/imgs/pngs/splash_pattern.png',
               repeat: ImageRepeat.repeat,
-              scale: 3,
+              fit: BoxFit.none,
+              scale: 4,
+            ),
+          ),
+
+          /// the design gets a little darker towards the bottom of the screen
+          const Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0x00000000), Color(0x1A000000)],
+                ),
+              ),
             ),
           ),
           Positioned.fill(
             child: Column(
               children: [
                 /// the content sits a little above the middle, like the design
-                const Spacer(flex: 100),
+                const Spacer(flex: 107),
                 Image.asset(
                   'assets/imgs/pngs/splash_basmala.png',
-                  width: 262.w,
+                  width: 188.5.w,
                 ),
-                SizedBox(height: 78.h),
-                Image.asset('assets/imgs/pngs/splash_icon.png', width: 101.w),
-                SizedBox(height: 73.h),
+                SizedBox(height: 66.h),
+                Image.asset('assets/imgs/pngs/splash_icon.png', width: 158.5.w),
+                SizedBox(height: 38.h),
                 Text(
                   'Azkar App',
                   style: TextStyle(
                     fontFamily: 'DMSerifText',
-                    fontSize: 39.sp,
+                    fontSize: 40.5.sp,
                     color: Colors.white,
                     height: 1,
                   ),
                 ),
-                SizedBox(height: 19.h),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 70.w),
-                  child: Row(
-                    children: [
-                      const Expanded(child: _DividerLine()),
-                      SizedBox(width: 24.w),
-                      Container(
-                        width: 5.w,
-                        height: 5.w,
-                        decoration: const BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Colors.white,
-                        ),
-                      ),
-                      SizedBox(width: 24.w),
-                      const Expanded(child: _DividerLine()),
-                    ],
-                  ),
+                SizedBox(height: 6.h),
+                Image.asset(
+                  'assets/imgs/pngs/splash_divider.png',
+                  width: 94.75.w,
                 ),
-                const Spacer(flex: 146),
+                const Spacer(flex: 162),
               ],
             ),
           ),
         ],
       ),
     );
-  }
-}
-
-/// A thin white line, the two halves of the divider under the app name.
-class _DividerLine extends StatelessWidget {
-  const _DividerLine();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(height: 1, color: Colors.white12);
   }
 }
