@@ -56,7 +56,7 @@ class FavoritesScreen extends StatelessWidget {
                     child: Dismissible(
                       key: Key(favorites),
                       onDismissed: (direction) {
-                        favoriteCubit.removeFavorite(favorites);
+                        // favoriteCubit.removeFavorite(favorites);
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             padding: EdgeInsets.all(8),

@@ -26,31 +26,18 @@ class FavoriteCubit extends Cubit<FavoriteState> {
     /// add the favorite to the local datasource
     /// if the favorite is already added, it will not be added again
     ///
-    final res = await _favoritesRepo.addFavorite(favoriteData);
+    // final res = await _favoritesRepo.addFavorite(favoriteData);
 
     /// if the favorite is already added, it will return a left value
     /// else it will return a right value
     ///
-    res.fold(
-      ifLeft: (message) => emit(FavoriteFailure(message)),
-      ifRight: (favorites) => loadFavorites(),
-    );
+    // res.fold(
+    //   ifLeft: (message) => emit(FavoriteFailure(message)),
+    //   ifRight: (favorites) => loadFavorites(),
+    // );
   }
 
   ///this method is used to remove the favorite from the list
-  Future<void> removeFavorite(String favoriteData) async {
-    emit(FavoriteLoading());
-
-    /// remove the favorite from the local datasource
-    /// if the favorite is already added, it will not be added again
-    final res = await _favoritesRepo.removeFavorite(favoriteData);
-    /// if the favorite is already added, it will return a left value
-    /// else it will return a right value
-    ///
-    res.fold(
-      ifLeft: (message) => emit(FavoriteFailure(message)),
-      ifRight: (_) => loadFavorites(),
-    );
-  }
+  
 
 }

@@ -19,6 +19,12 @@ class FavoritesImplementationRepo implements FavoritesAbstractRepo {
     return _favoriteLocalDatasource.getFavorite();
   }
 
+  // @override
+  // Future<Map<String, dynamic>> addOrRemoveFavorite() {
+  //   // TODO: implement addOrRemoveFavorite
+  //   throw UnimplementedError();
+  // }
+
   @override
   Future<Either> isFavorite(Map<String, dynamic> favoriteData) async {
     try {

@@ -10,14 +10,14 @@ class StreamClockWidget extends StatefulWidget {
 }
 
 class _StreamClockWidgetState extends State<StreamClockWidget> {
-  late final Stream<DateTime> _clock = Stream.periodic(const Duration(seconds: 1), (_) => DateTime.now());
+  late final Stream<DateTime> _clock = Stream.periodic(const Duration(seconds: 60), (_) => DateTime.now());
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<DateTime>(
                     stream: _clock,
                     builder: (context, asyncSnapshot) {
                       return Text(
-                        DateFormat('hh:mm:ss a').format(asyncSnapshot.data ?? DateTime.now()),
+                        DateFormat('hh:mm a').format(asyncSnapshot.data ?? DateTime.now()),
                         style: TextStyle(
                           fontSize: 15.sp,
                           color: Colors.black,

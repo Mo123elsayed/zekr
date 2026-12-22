@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:zekr/core/constants/app_language.dart';
 import 'package:zekr/core/routing/app_router.dart';
@@ -32,13 +34,21 @@ class ZekrApp extends StatelessWidget {
                   );
 
             return MaterialApp(
+               localizationsDelegates: const [
+      GlobalMaterialLocalizations.delegate,
+      GlobalWidgetsLocalizations.delegate,
+      GlobalCupertinoLocalizations.delegate,
+    ],
+    supportedLocales: const [
+      Locale('ar'),
+      Locale('en'),
+    ],
               debugShowCheckedModeBanner: false,
               title: 'Zekr App',
               theme: AppTheme.lightTheme,
               darkTheme: AppTheme.darkTheme,
               themeMode: settings.themeMode,
               locale: Locale(settings.language.code),
-              supportedLocales: const [Locale('ar'), Locale('en')],
               initialRoute: Routes.splash,
               onGenerateRoute: appRouter.generateRoute,
               builder: (context, child) => Directionality(
