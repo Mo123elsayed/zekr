@@ -12,7 +12,7 @@ class FavoriteLocalDatasource {
   /// else it will return the list of favorites from the list
   /// the favorites list is stored in the shared preferences
   ///
-  Future<List<dynamic>> getFavorite() async {
+  Future<List<String>> getFavorite() async {
     
     final pref = await SharedPreferences.getInstance();
     /// get the favorites list from the shared preferences

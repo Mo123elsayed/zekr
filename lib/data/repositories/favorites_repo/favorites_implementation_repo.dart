@@ -14,49 +14,9 @@ class FavoritesImplementationRepo implements FavoritesAbstractRepo {
   /// the favorites list is stored in the shared preferences
   ///
   @override
-  Future<List> getFavorites() async {
+  Future<List<String>> getFavorites() async {
     /// get the favorites from the local datasource
     return _favoriteLocalDatasource.getFavorite();
-  }
-
-  /// this method is used to add the favorite to the list
-  /// if the favorite is already added, it will not be added again
-  ///
-  @override
-  Future<Either> addFavorite(Map<String, dynamic> favoriteData) async {
-    /// add the favorite to the local datasource
-    /// If it already exists, it will not be added again.
-    try {
-      /// convert the favorite data to a string so that we can store it in the shared preferences
-      final favoriteKey = jsonEncode(favoriteData);
-      final isFavorite = await _favoriteLocalDatasource.isFavorite(favoriteKey);
-      await _favoriteLocalDatasource.addFavorite(favoriteKey);
-      if (isFavorite) {
-        /// if the favorite is already added, it will return a left value
-        await _favoriteLocalDatasource.removeFavorites(favoriteKey);
-        return Left('Favorite already exists');
-      } else {
-        /// add the favorite to the local datasource
-        ///
-        await _favoriteLocalDatasource.addFavorite(favoriteKey);
-        return Right(true);
-      }
-    } catch (e) {
-      return Left(e.toString());
-    }
-  }
-
-  @override
-  Future<Either> removeFavorite(String favoriteKey) async {
-    try {
-      /// remove the favorite from the local datasource
-      await _favoriteLocalDatasource.removeFavorites(favoriteKey);
-
-      ///
-      return Right(true);
-    } catch (e) {
-      return Left(e.toString());
-    }
   }
 
   @override

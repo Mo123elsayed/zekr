@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -83,27 +84,27 @@ class _ZikrCardState extends State<ZikrCard> {
                       };
                       context.read<FavoriteCubit>().displayFavorite(zekrData);
                     },
-                    icon: BlocBuilder<FavoriteCubit, FavoriteState>(
-                      
-                      builder: (context, state) {
-                        log('Favorite State: $state');
-                        final isFavorite =
-                            state is FavoriteSuccess &&
-                            state.favorites.contains(
-                              {
-                                'id': widget.zikrId,
-                              },
-                            );
-                        return Icon(
-                          isFavorite
-                              ? Icons.bookmark_outlined
-                              : Icons.bookmark_border_outlined,
-                          color: isFavorite
-                              ? AppColors.secondaryGreen
-                              : Colors.black,
-                        );
-                      },
-                      
+                    icon: BlocProvider(
+                      create: (context) => FavoriteCubit(),
+                      child: BlocBuilder<FavoriteCubit, FavoriteState>(
+                        builder: (context, state) {
+                          log('Favorite State: $state');
+                          final isFavorite =
+                              state is FavoriteSuccess &&
+                              state.favorites.any((favorite) {
+                                final data = jsonDecode(favorite);
+                                return data['id'] == widget.zikrId;
+                              });
+                          return Icon(
+                            isFavorite
+                                ? Icons.bookmark_outlined
+                                : Icons.bookmark_border_outlined,
+                            color: isFavorite
+                                ? AppColors.secondaryGreen
+                                : Colors.black,
+                          );
+                        },
+                      ),
                     ),
                   ),
                 ),
@@ -162,7 +163,7 @@ class _ZikrCardState extends State<ZikrCard> {
             ),
           ),
           SizedBox(child: Divider(color: Colors.grey[200], thickness: 1)),
-          
+
           GestureDetector(
             onTap: () {
               setState(() {
@@ -261,17 +262,12 @@ class _ZikrCardState extends State<ZikrCard> {
           ),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.only(
-                  top: 8.0,
-                  left: 8.0,
-                  right: 8.0,
-                  
-                ),
+              padding: const EdgeInsets.only(top: 8.0, left: 8.0, right: 8.0),
               child: SizedBox(
                 width: 310.w,
                 child: SingleChildScrollView(
                   physics: const BouncingScrollPhysics(),
-            
+
                   child: Text(
                     widget.zikrTranslation,
                     style: TextStyle(

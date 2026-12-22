@@ -16,12 +16,12 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Padding(
-        padding: const EdgeInsets.only(top: 30.0, left: 25.0, right: 26.0),
+        padding: const EdgeInsets.only(top: 30.0, left: 20.0, right: 20.0),
         child: Stack(
           children: [
             Positioned(
-              right: 5,
-              top: 65,
+              right: 5.w,
+              top: 75.h,
 
               child: SvgPicture.asset(
                 colorFilter: ColorFilter.mode(
@@ -29,7 +29,6 @@ class HomeScreen extends StatelessWidget {
                   BlendMode.srcIn,
                 ),
                 'assets/svgs/mosque.svg',
-                // width: 100,
                 height: 100,
               ),
             ),
@@ -40,7 +39,7 @@ class HomeScreen extends StatelessWidget {
                   title: Text(
                     'السلام عليكم و رحمة الله و بركاته',
                     style: TextStyle(
-                      fontSize: 18.sp,
+                      fontSize: 15.sp,
                       fontWeight: FontWeight.bold,
                       color: const Color.fromARGB(255, 8, 68, 50),
                       fontFamily: "Cairo",
@@ -55,6 +54,9 @@ class HomeScreen extends StatelessWidget {
                       fontFamily: "Cairo",
                     ),
                   ),
+                    trailing: CircleAvatar(backgroundColor: AppColors.secondaryGreen,
+                    radius: 20.r,
+                      child: Icon(Icons.mosque_rounded, color: Colors.amber, size: 25.sp)),
                 ),
                 Row(
                   children: [
@@ -118,7 +120,7 @@ class HomeScreen extends StatelessWidget {
                     Text(
                       'الأذكار',
                       style: TextStyle(
-                        fontSize: 16.sp,
+                        fontSize: 18.sp,
                         fontFamily: "Cairo",
                         fontWeight: FontWeight.bold,
                         color: AppColors.secondaryGreen,
@@ -134,6 +136,7 @@ class HomeScreen extends StatelessWidget {
                             'عرض الكل',
                             style: AppText.cairo15Bold.copyWith(
                               color: Colors.amber,
+                              fontSize: 12.sp
                             ),
                           ),
                           Icon(
@@ -156,78 +159,81 @@ class HomeScreen extends StatelessWidget {
                         final frist4Categories = state.categories
                             .take(4)
                             .toList();
-                        return GridView.builder(
-                          
-                          gridDelegate:
-                              SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: 2,
-                                crossAxisSpacing: 10,
-                                mainAxisSpacing: 10,
-                                childAspectRatio:10 / 7,
-                              ),
-                          itemCount: frist4Categories.length,
-                          itemBuilder: (context, index) {
-                            return GestureDetector(
-                              onTap: () {
-                                context.pushNamed(
-                                  Routes.details,
-                                  arguments: {
-                                    "id": frist4Categories[index].id,
-                                    "title": frist4Categories[index].title,
-                                  },
-                                );
-                              },
-                              child: Container(
-                                padding: EdgeInsets.all(5),
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(10),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Color.fromARGB(255, 196, 196, 197),
-                                      spreadRadius: 2,
-                                      blurRadius: 5,
-                                      offset: Offset(
-                                        0,
-                                        5,
-                                      ), // changes position of shadow
-                                    ),
-                                  ],
+                        return Expanded(
+                          child: GridView.builder(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 2,
+                                  crossAxisSpacing: 10,
+                                  mainAxisSpacing: 10,
+                                  childAspectRatio:11 / 7,
                                 ),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    CircleAvatar(
-                                      radius: 30,
-                                      backgroundColor:Color.fromARGB(255, 221, 237, 227) ,
-                                      child: SvgPicture.asset(
-                                        frist4Categories[index].icon,
-                                        height: 40,
+                            itemCount: frist4Categories.length,
+                            itemBuilder: (context, index) {
+                              return GestureDetector(
+                                onTap: () {
+                                  context.pushNamed(
+                                    Routes.details,
+                                    arguments: {
+                                      "id": frist4Categories[index].id,
+                                      "title": frist4Categories[index].title,
+                                    },
+                                  );
+                                },
+                                child: Container(
+                                  padding: EdgeInsets.all(5),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(10.r),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Color.fromARGB(255, 196, 196, 197),
+                                        spreadRadius: 2.r,
+                                        blurRadius: 5.r,
+                                        offset: Offset(
+                                          0,
+                                          5.r,
+                                        ), // changes position of shadow
                                       ),
-                                    ),
-                                    SizedBox(width: 15),
-                                    SizedBox(
-                                      width: 70,
-                                      child: Text(
-                                        frist4Categories[index].title,
-                                        style: TextStyle(
-                                          fontSize: 16,
-                                          fontFamily: "Cairo",
-                                          fontWeight: FontWeight.bold,
-                                          color: AppColors.secondaryGreen,
+                                    ],
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      CircleAvatar(
+                                        radius: 30.r,
+                                        backgroundColor:Color.fromARGB(255, 221, 237, 227) ,
+                                        child: SvgPicture.asset(
+                                          frist4Categories[index].icon,
+                                          height: 40,
                                         ),
                                       ),
-                                    ),
-                                    Icon(
-                                      Icons.arrow_forward_ios_rounded,
-                                      color: AppColors.secondaryGreen,
-                                      size: 15,
-                                    ),
-                                  ],
+                                      SizedBox(width: 15),
+                                      SizedBox(
+                                        width: 50.w,
+                                        child:Text(
+                                          frist4Categories[index].title,
+                                          style: TextStyle(
+                                            fontSize: 16,
+                                            fontFamily: "Cairo",
+                                            fontWeight: FontWeight.bold,
+                                            color: AppColors.secondaryGreen,
+                                          ),
+                                        ),
+                                      ),
+                                      Icon(
+                                        Icons.arrow_forward_ios_rounded,
+                                        color: AppColors.secondaryGreen,
+                                        size: 15,
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                              ),
-                            );
-                          },
+                              );
+                            },
+                          ),
                         );
                       }
                       return const Center(

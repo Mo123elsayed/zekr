@@ -12,20 +12,13 @@ final class FavoriteInitial extends FavoriteState {}
 final class FavoriteLoading extends FavoriteState {}
 
 final class FavoriteSuccess extends FavoriteState {
-  final List<dynamic> favorites;
+  final List<String> favorites;
 
   const FavoriteSuccess(this.favorites);
-
-  @override
-  List<Object> get props => [favorites];
 
 }
 
 final class FavoriteFailure extends FavoriteState {
   final String errorMessage;
   const FavoriteFailure(this.errorMessage);
-}
-final class FavoriteEmpty extends FavoriteState {
-  final String message;
-  const FavoriteEmpty(this.message);
 }

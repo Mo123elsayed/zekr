@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:zekr/core/themes/app_colors.dart';
 import 'package:zekr/core/themes/app_text.dart';
 import 'package:zekr/view_model/favorite_cubit/favorite_cubit.dart';
 
@@ -32,8 +33,8 @@ class FavoritesScreen extends StatelessWidget {
           },
           builder: (context, state) {
             final favoriteCubit = BlocProvider.of<FavoriteCubit>(context);
-            if (state is FavoriteEmpty) {
-              return Center(child: Text(state.message));
+            if (state is FavoriteFailure) {
+              return Center(child: Text(state.errorMessage));
             }
             if (state is FavoriteSuccess) {
               return ListView.builder(
@@ -59,7 +60,7 @@ class FavoritesScreen extends StatelessWidget {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             padding: EdgeInsets.all(8),
-                            backgroundColor: Colors.white,
+                            backgroundColor:AppColors.secondaryGreen,
                             duration: Duration(seconds: 2),
                             content: Text(
                               'تم إزالة الذكر من المفضلة',
